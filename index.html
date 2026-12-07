@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Automated Email Reminder System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f2f4f8;
+        }
+
+        header {
+            background: #243b55;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 85%;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ccc;
+        }
+
+        h2, h3 {
+            color: #243b55;
+        }
+
+        input, textarea {
+            width: 95%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #243b55;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #41658a;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background: #243b55;
+            color: white;
+        }
+
+        .status {
+            color: green;
+            font-weight: bold;
+        }
+
+        .delete {
+            background: red;
+        }
+
+        footer {
+            background: #243b55;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Automated Email Reminder System</h1>
+    <p>Never Forget Your Important Tasks</p>
+</header>
+
+<div class="container">
+
+    <h2>Email Reminder Dashboard</h2>
+
+    <h3>Create New Reminder</h3>
+
+    <form id="reminderForm">
+
+        <input type="email" id="email"
+        placeholder="Enter Email Address" required>
+
+        <input type="text" id="subject"
+        placeholder="Enter Reminder Subject" required>
+
+        <input type="datetime-local" id="datetime" required>
+
+        <textarea id="message"
+        placeholder="Enter Reminder Message"
+        rows="4" required></textarea>
+
+        <button type="submit">Add Reminder</button>
+
+    </form>
+
+    <h3>Scheduled Reminders</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Email</th>
+                <th>Subject</th>
+                <th>Date & Time</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="reminderList"></tbody>
+    </table>
+
+</div>
+
+<footer>
+    <p>© 2026 Automated Email Reminder System</p>
+</footer>
+
+<script>
+
+    let reminders = [];
+
+    document.getElementById("reminderForm")
+    .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        let email = document.getElementById("email").value;
+        let subject = document.getElementById("subject").value;
+        let datetime = document.getElementById("datetime").value;
+        let message = document.getElementById("message").value;
+
+        if (new Date(datetime) <= new Date()) {
+            alert("Please select a future date and time!");
+            return;
+        }
+
+        let reminder = {
+            email: email,
+            subject: subject,
+            datetime: datetime,
+            message: message
+        };
+
+        reminders.push(reminder);
+
+        displayReminders();
+
+        document.getElementById("reminderForm").reset();
+
+        alert("Reminder added successfully!");
+    });
+
+    function displayReminders() {
+
+        let list = document.getElementById("reminderList");
+
+        list.innerHTML = "";
+
+        reminders.forEach(function(reminder, index) {
+
+            let row = list.insertRow();
+
+            row.innerHTML = `
+                <td>${reminder.email}</td>
+                <td>${reminder.subject}</td>
+                <td>${new Date(reminder.datetime).toLocaleString()}</td>
+                <td class="status">Scheduled</td>
+                <td>
+                    <button class="delete"
+                    onclick="deleteReminder(${index})">
+                    Delete
+                    </button>
+                </td>
+            `;
+
+        });
+    }
+
+    function deleteReminder(index) {
+
+        reminders.splice(index, 1);
+
+        displayReminders();
+
+        alert("Reminder deleted successfully!");
+    }
+
+</script>
+
+</body>
+</html>
